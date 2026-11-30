@@ -1,37 +1,108 @@
-# Novocar
+# 🚗 NovoCar
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.11.
+Sistema de gerenciamento de veículos desenvolvido com Angular no frontend e Spring Boot no backend.
 
-## Development server
+## 🔐 Login de teste
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Utilize as credenciais abaixo para acessar o sistema:
 
-## Code scaffolding
+- **E-mail:** teste1@flexdrive.com
+- **Senha:** 123456
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 🖥️ Tecnologias e requisitos
 
-## Build
+Antes de executar o projeto, é necessário ter instalado:
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- [Node.js](https://nodejs.org/)
+- Angular CLI 19
+- MySQL ou XAMPP
+- Java JDK (compatível com o projeto Spring Boot)
+- Maven (caso não esteja utilizando o Maven Wrapper)
 
-## Running unit tests
+## 📦 Backend – Spring Boot
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Repositório:
 
-## Running end-to-end tests
+https://github.com/CCSoftwarern/FlexDriveBackEnd.git
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Clonar o projeto
 
-## Further help
+```bash
+git clone https://github.com/CCSoftwarern/FlexDriveBackEnd.git
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Após clonar, abra o projeto na IDE de sua preferência e execute a aplicação Spring Boot.
 
-## Login de teste (agora por e-mail)
-e-mail: teste1@flexdrive.com
-senha: 123456
+## 🌐 Frontend – Angular
 
-como rodar build : 
+Repositório:
+
+https://github.com/CCSoftwarern/novocar.git
+
+### Clonar o projeto
+
+```bash
+git clone https://github.com/CCSoftwarern/novocar.git
+```
+
+### Instalar dependências
+
+Entre na pasta do projeto e execute:
+
+```bash
+npm install
+```
+
+### Executar em ambiente de desenvolvimento
+
+```bash
+ng serve
+```
+
+O frontend ficará disponível em:
+
+```text
+http://localhost:4200
+```
+
+## 🗄️ Banco de dados
+
+O projeto utiliza MySQL.
+
+### Configurações necessárias:
+
+- **Banco de dados:** carros
+- **Usuário:** root
+- **Senha:** (vazia, sem senha)
+
+Certifique-se de que o MySQL esteja em execução antes de iniciar o backend.
+
+## 🚀 Executar versão de produção (Build)
+
+Caso já exista uma versão compilada do frontend na pasta `dist`, execute:
+
+```bash
 cd H:\novocar\novocar
 npx serve -s dist/novocar/browser -l 3000
+```
 
-url Swegger: 
+O sistema ficará disponível em:
+
+```text
+http://localhost:3000
+```
+
+## 📚 Documentação da API (Swagger)
+
+A documentação dos endpoints da API pode ser acessada através do Swagger, quando disponibilizado pelo backend.
+
+**URL:** A definir.
+
+## ⚙️ Configuração do servidor Spring Boot
+
+**URL:** A definir.
+
+---
+
+Desenvolvido por **CCSoftware**.
+
