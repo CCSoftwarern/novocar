@@ -4,7 +4,7 @@
 <div class="card">
   <p-table
     #tabela
-    [value]="agendamentos"
+    [value]="filtrados"
     [loading]="carregando"
     [paginator]="true"
     [rows]="10"
@@ -20,7 +20,13 @@
           <i class="pi pi-calendar" aria-hidden="true"></i>
           <div>
             <span class="title">Test drives agendados</span>
-            <span class="subtitle">{{ agendamentos.length }} agendamento(s)</span>
+            <span class="subtitle">
+              @if (temFiltro) {
+                {{ filtrados.length }} de {{ agendamentos.length }} agendamento(s)
+              } @else {
+                {{ agendamentos.length }} agendamento(s)
+              }
+            </span>
           </div>
         </div>
 
@@ -42,6 +48,44 @@
         </div>
       </div>
 
+      <div class="filtros">
+        <div class="filtro">
+          <label for="filtroData">Data do test drive</label>
+          <p-datepicker
+            inputId="filtroData"
+            [ngModel]="filtroData"
+            (ngModelChange)="filtrarData($event)"
+            [showClear]="true"
+            [fluid]="true"
+            dateFormat="dd/mm/yy"
+            placeholder="Qualquer data"
+            appendTo="body" />
+        </div>
+
+        <div class="filtro">
+          <label for="filtroVeiculo">Veículo</label>
+          <p-select
+            inputId="filtroVeiculo"
+            [options]="veiculos"
+            [ngModel]="filtroVeiculo"
+            (ngModelChange)="filtrarVeiculo($event)"
+            [showClear]="true"
+            [filter]="true"
+            [fluid]="true"
+            placeholder="Todos os veículos"
+            appendTo="body" />
+        </div>
+
+        @if (temFiltro) {
+          <p-button
+            label="Limpar filtros"
+            icon="pi pi-filter-slash"
+            severity="secondary"
+            [text]="true"
+            (onClick)="limparFiltros()" />
+        }
+      </div>
+
       <div class="resumo">
         <span class="resumo-item pendente">
           <i class="pi pi-clock" aria-hidden="true"></i>
@@ -51,9 +95,13 @@
           <i class="pi pi-check-circle" aria-hidden="true"></i>
           {{ confirmados }} confirmado(s)
         </span>
-        <span class="resumo-item finalizado">
+        <span class="resumo-item realizado">
           <i class="pi pi-flag" aria-hidden="true"></i>
-          {{ finalizados }} finalizado(s)
+          {{ realizados }} realizado(s)
+        </span>
+        <span class="resumo-item cancelado">
+          <i class="pi pi-ban" aria-hidden="true"></i>
+          {{ cancelados }} cancelado(s)
         </span>
       </div>
     </ng-template>
@@ -126,7 +174,7 @@
                 severity="info"
                 [text]="true"
                 [rounded]="true"
-                pTooltip="Marcar como concluído"
+                pTooltip="Marcar como realizado"
                 tooltipPosition="top"
                 (onClick)="concluir(agendamento)" />
             }
@@ -141,7 +189,7 @@
                 tooltipPosition="top"
                 (onClick)="cancelar(agendamento)" />
             } @else {
-              <span class="sem-acoes">Finalizado</span>
+              <span class="sem-acoes">Encerrado</span>
             }
           </div>
         </td>
@@ -153,14 +201,23 @@
         <td colspan="6">
           <div class="empty-table">
             <i class="pi pi-calendar-times" aria-hidden="true"></i>
-            <span>Nenhum test drive agendado.</span>
+            <span>
+              {{ temFiltro
+                  ? 'Nenhum agendamento para os filtros selecionados.'
+                  : 'Nenhum test drive agendado.' }}
+            </span>
           </div>
         </td>
       </tr>
     </ng-template>
 
     <ng-template #footer>
-      <span class="text-sm text-color-secondary">Total: {{ agendamentos.length }} agendamento(s)</span>
+      <span class="text-sm text-color-secondary">
+        Total: {{ filtrados.length }} agendamento(s)
+        @if (temFiltro) {
+          <span> (filtrado de {{ agendamentos.length }})</span>
+        }
+      </span>
     </ng-template>
   </p-table>
 </div>

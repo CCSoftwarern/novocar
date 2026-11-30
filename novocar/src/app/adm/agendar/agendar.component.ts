@@ -261,7 +261,7 @@ export class AgendarComponent implements OnInit {
     switch (status) {
       case 'PENDENTE': return 'Pendente';
       case 'CONFIRMADO': return 'Confirmado';
-      case 'CONCLUIDO': return 'Concluído';
+      case 'CONCLUIDO': return 'Realizado';
       case 'CANCELADO': return 'Cancelado';
       default: return status;
     }

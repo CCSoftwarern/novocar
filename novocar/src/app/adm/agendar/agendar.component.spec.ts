@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { TEST_PROVIDERS } from '../../testing/test-providers';
 import { AgendarComponent } from './agendar.component';
 
 describe('AgendarComponent', () => {
@@ -8,7 +9,8 @@ describe('AgendarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AgendarComponent]
+      imports: [AgendarComponent],
+      providers: [...TEST_PROVIDERS]
     })
     .compileComponents();
 

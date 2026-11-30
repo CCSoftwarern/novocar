@@ -3,6 +3,7 @@
 <!-- ═══════════════════════ HERO / CARROSSEL ═══════════════════════ -->
 <section id="carosel" class="hero">
   <div
+    #carrossel
     id="carouselNovoCar"
     class="carousel slide carousel-fade"
     data-bs-ride="carousel"
@@ -21,9 +22,20 @@
 
     <div class="carousel-inner">
       @for (item of imagensCarrocell; track $index) {
-        <div [class]="item.classe">
-          <img [src]="item.imagem" class="hero-imagem"
-          [alt]="item.titulo" />
+        <div [class]="item.classe" [attr.data-bs-interval]="item.video ? 10000 : null">
+          @if (item.video) {
+            <video
+              class="hero-video"
+              [src]="item.video"
+              [poster]="item.poster"
+              [muted]="true"
+              loop
+              playsinline
+              preload="metadata"
+              aria-hidden="true"></video>
+          } @else {
+            <img [src]="item.imagem" class="hero-imagem" [alt]="item.titulo" />
+          }
           <div class="hero-overlay"></div>
 
           <div class="carousel-caption hero-legenda text-start">

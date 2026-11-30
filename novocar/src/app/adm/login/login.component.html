@@ -6,7 +6,7 @@
       <i class="bi bi-car-front-fill brand-icon" aria-hidden="true"></i>
       @if (modo === 'login') {
         <h1 class="h3 fw-bold mt-2 mb-1">Bem-vindo!</h1>
-        <p class="text-muted mb-0">Entre com suas credenciais</p>
+        <p class="text-muted mb-0">Entre com seu e-mail e senha</p>
       } @else {
         <h1 class="h3 fw-bold mt-2 mb-1">Criar conta</h1>
         <p class="text-muted mb-0">Cadastre-se para acessar</p>
@@ -29,17 +29,32 @@
       <form [formGroup]="loginForm" (ngSubmit)="entrar()" novalidate>
 
         <div class="mb-3">
-          <label for="usuario" class="form-label fw-semibold">Usuário</label>
+          <label for="email" class="form-label fw-semibold">E-mail</label>
           <input
-            id="usuario"
-            type="text"
+            id="email"
+            type="email"
+            inputmode="email"
             class="form-control"
-            formControlName="nome"
-            placeholder="Digite seu usuário"
+            formControlName="email"
+            placeholder="voce@exemplo.com"
             autocomplete="username"
-          />
-          @if (loginForm.get('nome')?.invalid && loginForm.get('nome')?.touched) {
-            <div class="text-danger small mt-1">Informe o nome de usuário.</div>
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="254"
+            (blur)="normalizarEmail(loginForm)" />
+          @if (loginForm.get('email')?.touched) {
+            @if (loginForm.get('email')?.hasError('required')) {
+              <div class="text-danger small mt-1">Informe o e-mail.</div>
+            }
+            @if (loginForm.get('email')?.hasError('email') || loginForm.get('email')?.hasError('pattern')) {
+              <div class="text-danger small mt-1">Informe um e-mail válido.</div>
+            }
+            @if (loginForm.get('email')?.hasError('espacos')) {
+              <div class="text-danger small mt-1">O e-mail não pode conter espaços.</div>
+            }
+            @if (loginForm.get('email')?.hasError('maxlength')) {
+              <div class="text-danger small mt-1">E-mail muito longo.</div>
+            }
           }
         </div>
 
@@ -52,7 +67,7 @@
             formControlName="senha"
             placeholder="Digite sua senha"
             autocomplete="current-password"
-          />
+            maxlength="72" />
           @if (loginForm.get('senha')?.invalid && loginForm.get('senha')?.touched) {
             <div class="text-danger small mt-1">Informe a senha.</div>
           }
@@ -77,17 +92,52 @@
       <form [formGroup]="cadastroForm" (ngSubmit)="cadastrar()" novalidate>
 
         <div class="mb-3">
-          <label for="novoUsuario" class="form-label fw-semibold">Usuário</label>
+          <label for="novoNome" class="form-label fw-semibold">Nome</label>
           <input
-            id="novoUsuario"
+            id="novoNome"
             type="text"
             class="form-control"
             formControlName="nome"
-            placeholder="Escolha um nome de usuário"
-            autocomplete="username"
-          />
-          @if (cadastroForm.get('nome')?.invalid && cadastroForm.get('nome')?.touched) {
-            <div class="text-danger small mt-1">Informe o nome de usuário.</div>
+            placeholder="Seu nome"
+            autocomplete="name"
+            maxlength="80" />
+          @if (cadastroForm.get('nome')?.touched) {
+            @if (cadastroForm.get('nome')?.hasError('required')) {
+              <div class="text-danger small mt-1">Informe seu nome.</div>
+            }
+            @if (cadastroForm.get('nome')?.hasError('minlength')) {
+              <div class="text-danger small mt-1">O nome deve ter no mínimo 2 caracteres.</div>
+            }
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="novoEmail" class="form-label fw-semibold">E-mail</label>
+          <input
+            id="novoEmail"
+            type="email"
+            inputmode="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="voce@exemplo.com"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="254"
+            (blur)="normalizarEmail(cadastroForm)" />
+          @if (cadastroForm.get('email')?.touched) {
+            @if (cadastroForm.get('email')?.hasError('required')) {
+              <div class="text-danger small mt-1">Informe o e-mail.</div>
+            }
+            @if (cadastroForm.get('email')?.hasError('email') || cadastroForm.get('email')?.hasError('pattern')) {
+              <div class="text-danger small mt-1">Informe um e-mail válido.</div>
+            }
+            @if (cadastroForm.get('email')?.hasError('espacos')) {
+              <div class="text-danger small mt-1">O e-mail não pode conter espaços.</div>
+            }
+            @if (cadastroForm.get('email')?.hasError('maxlength')) {
+              <div class="text-danger small mt-1">E-mail muito longo.</div>
+            }
           }
         </div>
 
@@ -100,7 +150,7 @@
             formControlName="senha"
             placeholder="Mínimo de 6 caracteres"
             autocomplete="new-password"
-          />
+            maxlength="72" />
           @if (cadastroForm.get('senha')?.touched && cadastroForm.get('senha')?.hasError('required')) {
             <div class="text-danger small mt-1">Informe a senha.</div>
           }
@@ -118,7 +168,7 @@
             formControlName="confirmarSenha"
             placeholder="Repita a senha"
             autocomplete="new-password"
-          />
+            maxlength="72" />
           @if (cadastroForm.get('confirmarSenha')?.touched && cadastroForm.get('confirmarSenha')?.hasError('required')) {
             <div class="text-danger small mt-1">Confirme a senha.</div>
           }

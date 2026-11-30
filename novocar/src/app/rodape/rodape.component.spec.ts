@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { TEST_PROVIDERS } from '../testing/test-providers';
 import { RodapeComponent } from './rodape.component';
 
 describe('RodapeComponent', () => {
@@ -8,7 +9,8 @@ describe('RodapeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RodapeComponent]
+      imports: [RodapeComponent],
+      providers: [...TEST_PROVIDERS]
     })
     .compileComponents();
     

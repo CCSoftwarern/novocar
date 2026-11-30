@@ -42,6 +42,33 @@
   width: 17rem;
 }
 
+/* ───────────────────────── Filtros de consulta ───────────────────────── */
+
+.filtros {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--p-content-border-color, #f1f3f5);
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 14rem;
+}
+
+.filtro label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--p-text-muted-color, #6b7280);
+}
+
 /* ───────────────────────── Resumo por situação ───────────────────────── */
 
 .resumo {
@@ -75,9 +102,14 @@
   color: var(--p-green-700, #15803d);
 }
 
-.resumo-item.finalizado {
-  background-color: var(--p-surface-100, #f1f3f5);
-  color: var(--p-text-muted-color, #495057);
+.resumo-item.realizado {
+  background-color: var(--p-blue-50, #eff6ff);
+  color: var(--p-blue-700, #1d4ed8);
+}
+
+.resumo-item.cancelado {
+  background-color: var(--p-red-50, #fef2f2);
+  color: var(--p-red-700, #b91c1c);
 }
 
 /* ───────────────────────── Células ───────────────────────── */
@@ -174,6 +206,15 @@
 
 @media (max-width: 640px) {
   .search-input {
+    width: 100%;
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtro {
     width: 100%;
   }
 }

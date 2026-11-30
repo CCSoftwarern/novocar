@@ -22,7 +22,9 @@
   height: clamp(26rem, 72vh, 40rem);
 }
 
-.hero-imagem {
+.hero-imagem,
+.hero-video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;

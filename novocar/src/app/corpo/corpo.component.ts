@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -12,17 +12,26 @@ import { Carro } from '../interfaces/carro';
   templateUrl: './corpo.component.html',
   styleUrl: './corpo.component.css'
 })
-export class CorpoComponent implements OnInit {
+export class CorpoComponent implements OnInit, AfterViewInit {
   private carrosService = inject(CarrosService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+
+  @ViewChild('carrossel') carrossel?: ElementRef<HTMLElement>;
 
   carros: Carro[] = [];
   carregando = true;
   veiculoSelecionado: Carro | null = null;
 
-  // imagens do carrossel
-  imagensCarrocell: Array<{ imagem: string; titulo: string; paragrafo: string; classe: string }> = [
+  // imagens (e vídeo) do carrossel
+  imagensCarrocell: Array<{
+    imagem?: string;
+    video?: string;
+    poster?: string;
+    titulo: string;
+    paragrafo: string;
+    classe: string;
+  }> = [
     {
       imagem: './assets/imagens/01.gif',
       titulo: 'Carros Esportivos',
@@ -30,7 +39,8 @@ export class CorpoComponent implements OnInit {
       classe: 'carousel-item active'
     },
     {
-      imagem: './assets/imagens/02.gif',
+      video: './assets/videos/carroacelerrando.mp4',
+      poster: './assets/imagens/02.JPG',
       titulo: 'Máquinas Incríveis',
       paragrafo: 'Temos carros incríveis para você que busca excelência e desempenho!',
       classe: 'carousel-item'
@@ -95,6 +105,42 @@ export class CorpoComponent implements OnInit {
       setTimeout(() => {
         document.getElementById(fragmento)?.scrollIntoView({ behavior: 'smooth' });
       }, 150);
+    });
+  }
+
+  ngAfterViewInit(): void {
+    const elemento = this.carrossel?.nativeElement;
+    if (!elemento) {
+      return;
+    }
+
+    // garante o carrossel inicializado mesmo sendo renderizado pelo Angular
+    const bootstrap = (window as any).bootstrap;
+    bootstrap?.Carousel?.getOrCreateInstance(elemento);
+
+    // toca o vídeo apenas no slide ativo
+    elemento.addEventListener('slid.bs.carousel', () => this.sincronizarVideos(elemento));
+    this.sincronizarVideos(elemento);
+  }
+
+  private sincronizarVideos(carrossel: HTMLElement): void {
+    carrossel.querySelectorAll<HTMLVideoElement>('.carousel-item video').forEach((video) => {
+      const ativo = video.closest('.carousel-item')?.classList.contains('active') ?? false;
+
+      if (ativo) {
+        video.muted = true;
+        video.play().catch(() => {
+          // autoplay bloqueado pelo navegador: fica no poster
+        });
+        return;
+      }
+
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch {
+        // metadados ainda não carregados
+      }
     });
   }
 

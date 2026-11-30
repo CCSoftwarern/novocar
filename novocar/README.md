@@ -26,9 +26,9 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
 
-## senha basica
-usuario: teste1
-senha:123456
+## Login de teste (agora por e-mail)
+e-mail: teste1@flexdrive.com
+senha: 123456
 
 como rodar build : 
 cd H:\novocar\novocar

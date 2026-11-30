@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+
+import { TEST_PROVIDERS } from './testing/test-providers';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [...TEST_PROVIDERS],
     }).compileComponents();
   });
 
@@ -20,10 +23,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('novocar');
   });
 
-  it('should render title', () => {
+  it('should render the router outlet', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, novocar');
+    expect(compiled.querySelector('router-outlet')).toBeTruthy();
   });
 });

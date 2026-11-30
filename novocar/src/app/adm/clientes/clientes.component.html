@@ -1,1 +1,256 @@
-<p>clientes works!</p>
+<p-toast position="top-right" />
+<p-confirmDialog />
+
+@if (!isAdmin) {
+  <div class="card acesso-negado">
+    <i class="pi pi-lock" aria-hidden="true"></i>
+    <h3>Acesso restrito</h3>
+    <p>Somente administradores podem gerenciar os clientes.</p>
+  </div>
+} @else {
+  <div class="card">
+    <p-table
+      #tabela
+      [value]="clientes"
+      [loading]="carregando"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      [globalFilterFields]="['nome', 'email', 'perfil']"
+      [tableStyle]="{ 'min-width': '48rem' }"
+      rowHover
+      stripedRows>
+
+      <ng-template #caption>
+        <div class="table-header">
+          <div class="table-title">
+            <i class="pi pi-users" aria-hidden="true"></i>
+            <div>
+              <span class="title">Usuários</span>
+              <span class="subtitle">{{ clientes.length }} usuário(s) com perfil CLIENTE</span>
+            </div>
+          </div>
+
+          <div class="table-actions">
+            <input
+              pInputText
+              type="text"
+              class="search-input"
+              placeholder="Buscar por nome ou e-mail..."
+              (input)="tabela.filterGlobal($any($event.target).value, 'contains')" />
+
+            <p-button
+              icon="pi pi-refresh"
+              [text]="true"
+              [rounded]="true"
+              pTooltip="Atualizar lista"
+              tooltipPosition="top"
+              (onClick)="carregar()" />
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template #header>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th style="width: 9rem">Perfil</th>
+          <th style="width: 9rem">Ações</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-cliente>
+        <tr
+          class="linha-clicavel"
+          tabindex="0"
+          (click)="abrirDetalhes(cliente)"
+          (keydown.enter)="abrirDetalhes(cliente)">
+          <td>
+            <div class="cliente-cell">
+              <span class="avatar"><i class="pi pi-user" aria-hidden="true"></i></span>
+              <div class="cliente-info">
+                <span class="cliente-nome">{{ cliente.nome }}</span>
+                <span class="cliente-codigo">Cód. {{ cliente.id }}</span>
+              </div>
+            </div>
+          </td>
+          <td>{{ cliente.email }}</td>
+          <td>
+            <p-tag value="Cliente" severity="info" />
+          </td>
+          <td>
+            <div class="acoes">
+              <p-button
+                icon="pi pi-eye"
+                [text]="true"
+                [rounded]="true"
+                pTooltip="Detalhes"
+                tooltipPosition="top"
+                (onClick)="$event.stopPropagation(); abrirDetalhes(cliente)" />
+              <p-button
+                icon="pi pi-pencil"
+                [text]="true"
+                [rounded]="true"
+                pTooltip="Editar"
+                tooltipPosition="top"
+                (onClick)="$event.stopPropagation(); showDialog(cliente)" />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                [text]="true"
+                [rounded]="true"
+                pTooltip="Excluir"
+                tooltipPosition="top"
+                (onClick)="$event.stopPropagation(); excluir(cliente)" />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="4">
+            <div class="empty-table">
+              <i class="pi pi-users" aria-hidden="true"></i>
+              <span>Nenhum cliente cadastrado.</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- ─────────── Formulário de cadastro/edição ─────────── -->
+  <p-dialog
+    [(visible)]="visible"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: '34rem', maxWidth: '95vw' }"
+    appendTo="body"
+    header="Editar usuário">
+
+    <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <div class="campo">
+        <label for="nomeCliente">Nome <span class="req">*</span></label>
+        <input pInputText id="nomeCliente" formControlName="nome" class="w-full" maxlength="80" />
+        @if (invalido('nome')) {
+          <small class="p-error">Informe o nome (mínimo 2 caracteres).</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="emailCliente">E-mail <span class="req">*</span></label>
+        <input
+          pInputText
+          id="emailCliente"
+          type="email"
+          formControlName="email"
+          class="w-full"
+          maxlength="254"
+          autocomplete="off"
+          spellcheck="false"
+          (blur)="normalizarEmail()" />
+        @if (invalido('email')) {
+          @if (form.get('email')?.hasError('required')) {
+            <small class="p-error">Informe o e-mail.</small>
+          } @else if (form.get('email')?.hasError('espacos')) {
+            <small class="p-error">O e-mail não pode conter espaços.</small>
+          } @else {
+            <small class="p-error">Informe um e-mail válido.</small>
+          }
+        }
+      </div>
+
+      <div class="campo">
+        <label for="senhaCliente">Nova senha (opcional)</label>
+        <input
+          pInputText
+          id="senhaCliente"
+          type="password"
+          formControlName="senha"
+          class="w-full"
+          maxlength="72"
+          autocomplete="new-password"
+          placeholder="Deixe em branco para manter a atual" />
+        @if (invalido('senha')) {
+          <small class="p-error">A senha deve ter entre 6 e 72 caracteres.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="confirmarSenhaCliente">Confirmar nova senha</label>
+        <input
+          pInputText
+          id="confirmarSenhaCliente"
+          type="password"
+          formControlName="confirmarSenha"
+          class="w-full"
+          maxlength="72"
+          autocomplete="new-password" />
+        @if (senhasDiferentes) {
+          <small class="p-error">As senhas não coincidem.</small>
+        }
+      </div>
+    </form>
+
+    <ng-template #footer>
+      <div class="dialog-footer">
+        <span class="text-sm text-color-secondary"><span class="req">*</span> Campos obrigatórios</span>
+        <div class="flex gap-2">
+          <p-button
+            label="Cancelar"
+            severity="secondary"
+            [text]="true"
+            [disabled]="salvando"
+            (onClick)="visible = false" />
+          <p-button
+            label="Salvar alterações"
+            icon="pi pi-check"
+            [loading]="salvando"
+            [disabled]="form.invalid"
+            (onClick)="salvar()" />
+        </div>
+      </div>
+    </ng-template>
+  </p-dialog>
+
+  <!-- ─────────── Detalhes (somente leitura) ─────────── -->
+  <p-dialog
+    [(visible)]="visibleDetalhes"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: '28rem', maxWidth: '95vw' }"
+    appendTo="body"
+    header="Detalhes do cliente">
+
+    @if (detalhes) {
+      <div class="detalhes">
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Código</span>
+          <span class="detalhe-valor">{{ detalhes.id }}</span>
+        </div>
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Nome</span>
+          <span class="detalhe-valor">{{ detalhes.nome }}</span>
+        </div>
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">E-mail</span>
+          <span class="detalhe-valor">{{ detalhes.email }}</span>
+        </div>
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Perfil</span>
+          <p-tag value="Cliente" severity="info" />
+        </div>
+      </div>
+    }
+
+    <ng-template #footer>
+      <div class="dialog-footer">
+        <p-button label="Fechar" severity="secondary" [text]="true" (onClick)="visibleDetalhes = false" />
+        <p-button label="Editar" icon="pi pi-pencil" (onClick)="editarDoDetalhe()" />
+      </div>
+    </ng-template>
+  </p-dialog>
+}
