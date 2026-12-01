@@ -96,7 +96,7 @@ http://localhost:3000
 
 A documentação dos endpoints da API pode ser acessada através do Swagger, quando disponibilizado pelo backend.
 
-**URL:** A definir.
+**URL:** http://localhost:8080/swagger-ui/index.html
 
 ## ⚙️ Configuração do servidor Spring Boot
 
