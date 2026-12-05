@@ -1,0 +1,227 @@
+<p-toast position="top-right" />
+
+@if (!isAdmin) {
+  <div class="card acesso-negado">
+    <i class="pi pi-lock" aria-hidden="true"></i>
+    <h3>Acesso restrito</h3>
+    <p>Somente administradores podem consultar os logs de auditoria.</p>
+  </div>
+} @else {
+  <div class="card">
+    <p-table
+      [value]="filtrados"
+      [loading]="carregando"
+      [paginator]="true"
+      [rows]="15"
+      [rowsPerPageOptions]="[15, 30, 50]"
+      [tableStyle]="{ 'min-width': '64rem' }"
+      rowHover
+      stripedRows>
+
+      <ng-template #caption>
+        <div class="table-header">
+          <div class="table-title">
+            <i class="pi pi-history" aria-hidden="true"></i>
+            <div>
+              <span class="title">Logs de auditoria</span>
+              <span class="subtitle">
+                @if (temFiltro) {
+                  {{ filtrados.length }} de {{ logs.length }} registro(s)
+                } @else {
+                  {{ logs.length }} registro(s) — mais recentes primeiro
+                }
+              </span>
+            </div>
+          </div>
+
+          <div class="table-actions">
+            <input
+              pInputText
+              type="text"
+              class="search-input"
+              placeholder="Buscar por usuário, veículo ou operação..."
+              [(ngModel)]="busca"
+              (ngModelChange)="filtrar()" />
+
+            <p-button
+              icon="pi pi-refresh"
+              [text]="true"
+              [rounded]="true"
+              pTooltip="Atualizar lista"
+              tooltipPosition="top"
+              [loading]="carregando"
+              (onClick)="carregar()" />
+          </div>
+        </div>
+
+        <div class="filtros">
+          <div class="filtro">
+            <label for="filtroOperacao">Operação</label>
+            <p-select
+              inputId="filtroOperacao"
+              [options]="operacoes"
+              [ngModel]="filtroOperacao"
+              (ngModelChange)="filtroOperacao = $event; filtrar()"
+              [showClear]="true"
+              [filter]="true"
+              [fluid]="true"
+              placeholder="Todas as operações"
+              appendTo="body">
+              <ng-template #item let-operacao>{{ rotuloOperacao(operacao) }}</ng-template>
+              <ng-template #selectedItem let-operacao>{{ rotuloOperacao(operacao) }}</ng-template>
+            </p-select>
+          </div>
+
+          <div class="filtro">
+            <label for="filtroPeriodo">Período</label>
+            <p-datepicker
+              inputId="filtroPeriodo"
+              [ngModel]="filtroPeriodo"
+              (ngModelChange)="filtroPeriodo = $event; filtrar()"
+              selectionMode="range"
+              [showClear]="true"
+              [fluid]="true"
+              dateFormat="dd/mm/yy"
+              placeholder="Qualquer período"
+              appendTo="body" />
+          </div>
+
+          @if (temFiltro) {
+            <p-button
+              label="Limpar filtros"
+              icon="pi pi-filter-slash"
+              severity="secondary"
+              [text]="true"
+              (onClick)="limparFiltros()" />
+          }
+        </div>
+      </ng-template>
+
+      <ng-template #header>
+        <tr>
+          <th style="width: 12rem">Data e hora</th>
+          <th>Usuário</th>
+          <th>Operação</th>
+          <th>Veículo</th>
+          <th>Detalhes</th>
+          <th style="width: 6rem">Ações</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-log>
+        <tr
+          class="linha-clicavel"
+          tabindex="0"
+          (click)="abrirDetalhes(log)"
+          (keydown.enter)="abrirDetalhes(log)">
+          <td>
+            <div class="data-cell">
+              <span class="data-principal">{{ log.horario | date: 'dd/MM/yyyy' }}</span>
+              <span class="data-hora">{{ log.horario | date: 'HH:mm:ss' }}</span>
+            </div>
+          </td>
+          <td>
+            <div class="usuario-cell">
+              <span class="avatar"><i class="pi pi-user" aria-hidden="true"></i></span>
+              <span>{{ nomeUsuario(log) }}</span>
+            </div>
+          </td>
+          <td>
+            <p-tag
+              [value]="rotuloOperacao(log.operacao)"
+              [severity]="severidadeOperacao(log.operacao)" />
+          </td>
+          <td>{{ nomeVeiculo(log) }}</td>
+          <td>
+            <span class="parametros-preview">{{ log.parametros || '—' }}</span>
+          </td>
+          <td>
+            <p-button
+              icon="pi pi-eye"
+              [text]="true"
+              [rounded]="true"
+              pTooltip="Ver detalhes"
+              tooltipPosition="top"
+              (onClick)="$event.stopPropagation(); abrirDetalhes(log)" />
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6">
+            <div class="empty-table">
+              <i class="pi pi-history" aria-hidden="true"></i>
+              <span>
+                {{ temFiltro
+                    ? 'Nenhum log para os filtros selecionados.'
+                    : 'Nenhum log registrado ainda. As próximas ações do sistema aparecerão aqui.' }}
+              </span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template #footer>
+        <span class="text-sm text-color-secondary">
+          Total: {{ filtrados.length }} registro(s)
+          @if (temFiltro) {
+            <span> (filtrado de {{ logs.length }})</span>
+          }
+        </span>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- ─────────── Detalhes do log ─────────── -->
+  <p-dialog
+    [(visible)]="visibleDetalhes"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: '38rem', maxWidth: '95vw' }"
+    appendTo="body"
+    header="Detalhes do log">
+
+    @if (detalhe) {
+      <div class="detalhes">
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Código</span>
+          <span class="detalhe-valor">{{ detalhe.id }}</span>
+        </div>
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Data e hora</span>
+          <span class="detalhe-valor">{{ detalhe.horario | date: 'dd/MM/yyyy HH:mm:ss' }}</span>
+        </div>
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Usuário</span>
+          <span class="detalhe-valor">{{ nomeUsuario(detalhe) }}</span>
+        </div>
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Operação</span>
+          <p-tag
+            [value]="rotuloOperacao(detalhe.operacao)"
+            [severity]="severidadeOperacao(detalhe.operacao)" />
+        </div>
+        <div class="detalhe-item">
+          <span class="detalhe-rotulo">Veículo</span>
+          <span class="detalhe-valor">{{ nomeVeiculo(detalhe) }}</span>
+        </div>
+        <div class="detalhe-parametros">
+          <span class="detalhe-rotulo">Parâmetros</span>
+          <pre>{{ parametrosFormatados(detalhe) }}</pre>
+        </div>
+      </div>
+    }
+
+    <ng-template #footer>
+      <div class="dialog-footer">
+        <p-button
+          label="Fechar"
+          severity="secondary"
+          [text]="true"
+          (onClick)="visibleDetalhes = false" />
+      </div>
+    </ng-template>
+  </p-dialog>
+}

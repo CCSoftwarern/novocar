@@ -9,6 +9,7 @@ import { VeiculosComponent } from '../veiculos/veiculos.component';
 import { ClientesComponent } from '../clientes/clientes.component';
 import { AgendarComponent } from '../agendar/agendar.component';
 import { ConsultaComponent } from '../consulta/consulta.component';
+import { LogsComponent } from '../logs/logs.component';
 
 interface Aba {
   id: string;
@@ -18,14 +19,14 @@ interface Aba {
 
 /** abas que cada perfil pode abrir */
 const ABAS_POR_PERFIL: Record<string, string[]> = {
-  ADMIN: ['clientes', 'veiculos', 'agendar', 'consulta'],
+  ADMIN: ['clientes', 'veiculos', 'agendar', 'consulta', 'logs'],
   CLIENTE: ['agendar']
 };
 
 @Component({
     selector: 'app-main',
     standalone: true,
-    imports: [CommonModule, PanelMenuModule, TabViewModule, ButtonModule, VeiculosComponent, ClientesComponent, AgendarComponent, ConsultaComponent],
+    imports: [CommonModule, PanelMenuModule, TabViewModule, ButtonModule, VeiculosComponent, ClientesComponent, AgendarComponent, ConsultaComponent, LogsComponent],
     templateUrl: './main.component.html',
     styleUrl: './main.component.css'
 })
@@ -88,6 +89,18 @@ export class MainComponent implements OnInit {
             label: 'Consultar',
             icon: 'pi pi-search',
             command: () => this.abrirAba('consulta', 'Consultar testes', ConsultaComponent)
+          }
+        ]
+      },
+      {
+        label: 'Administração',
+        icon: 'pi pi-shield',
+        expanded: true,
+        items: [
+          {
+            label: 'Logs',
+            icon: 'pi pi-history',
+            command: () => this.abrirAba('logs', 'Logs de auditoria', LogsComponent)
           }
         ]
       }
