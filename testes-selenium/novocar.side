@@ -1,0 +1,2103 @@
+{
+  "id": "0093611a-9a75-4186-b4b9-ea84f1a02afa",
+  "version": "2.0",
+  "name": "NovoCar - Regressao",
+  "url": "http://localhost:4200/login",
+  "tests": [
+    {
+      "id": "f8667332-025a-4228-a3ed-d71715a98973",
+      "name": "01 - Login ADMIN por e-mail",
+      "commands": [
+        {
+          "id": "d0d1fc1c-b656-473d-943a-543107ae658e",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "53c5c2fb-23a5-4dda-abc8-6b4927202127",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.login-card h1",
+          "targets": [],
+          "value": "Bem-vindo!"
+        },
+        {
+          "id": "d0007027-532f-4391-858b-cf1ac608a68f",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "80f70af6-027e-4b20-b4fb-fca0a11b564b",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "c1da678c-4ce3-4017-a9cd-8b1af9bc4070",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "da844bff-4190-4e36-b6b3-d1e3d3a8ebaf",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5af5e385-6cb4-4f57-a08b-6614fcb7d18e",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.perfil-rotulo",
+          "targets": [],
+          "value": "Administrador"
+        },
+        {
+          "id": "b36fa0a9-e849-479a-9e0c-1f390788742e",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Clientes']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "78dddd74-ecc2-4259-a620-3b04c8e98f06",
+      "name": "02 - Login com credenciais invalidas mostra erro",
+      "commands": [
+        {
+          "id": "b866c081-cde3-47c2-8ec0-f4fd57a5b18d",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cf189992-fcfb-4075-84d3-8905fc108b00",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "inexistente@teste.com"
+        },
+        {
+          "id": "3882cb92-5465-4c1b-a85b-081955bfb135",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456789"
+        },
+        {
+          "id": "da8689a3-7988-420c-8f30-5229c56857a9",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5423c522-b1eb-488e-b3cf-d1092c11fb36",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.alert-danger",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bb5c1746-2899-4669-96a9-55615242431f",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(.,'E-mail ou senha inválidos.') or contains(.,'Muitas tentativas')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "86308827-fd75-47ec-8119-7d41433de84c",
+      "name": "03 - E-mail invalido bloqueia o botao Entrar",
+      "commands": [
+        {
+          "id": "6d009731-8f1c-46ec-a7e5-0f9a28793fe2",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dda4b0a3-17e4-4cb5-84b4-eb0433437d4a",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "sem-arroba"
+        },
+        {
+          "id": "5f227265-f089-42fb-80cf-4383426fb7d2",
+          "comment": "",
+          "command": "sendKeys",
+          "target": "id=email",
+          "targets": [],
+          "value": "${KEY_TAB}"
+        },
+        {
+          "id": "102111ce-b88a-4fc4-8447-22aee898757e",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "71885d6c-53d9-462e-8590-91612d695dde",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=button.btn-login[disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f2ec137d-efd9-4e18-b455-8d5787ff2d67",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[contains(@class,'text-danger') and contains(.,'Informe um e-mail válido.')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "985df498-5789-4c4c-8108-31f449595da6",
+      "name": "04 - CLIENTE nao ve a aba Clientes",
+      "commands": [
+        {
+          "id": "d1225022-a2fa-44e3-9ab9-1f5f5a060380",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "244116b9-00b8-45e2-8d58-fe4f6c18b2d9",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "claudemyr@flexdrive.com"
+        },
+        {
+          "id": "ebb9640d-6487-440f-a224-80e615173a6a",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "6606daa0-38ec-4f52-a7bb-d8fea344e150",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "de6ee4a9-84b9-4989-804f-eff30e1572de",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9a7c5aa2-c438-40bc-9878-1450dc5a55af",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.perfil-rotulo",
+          "targets": [],
+          "value": "Cliente"
+        },
+        {
+          "id": "953f77a8-1f2c-48e2-a2b1-5c23c1329d51",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Clientes']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b5375e2e-8661-47b6-944d-bc787cee754d",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Agendar']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "905ee859-e19e-40d6-bdde-0d952f639e0f",
+      "name": "05 - ADMIN lista os usuarios existentes",
+      "commands": [
+        {
+          "id": "fd4dae01-686e-4f32-ac11-c7f6f47e9e0c",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "15b5a18b-6cbf-493d-94f0-f618bf83f3ce",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "82cde1ab-f5c2-4078-a19c-408f1906f99c",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "73b7eb05-ff51-4c17-964c-b4d90606ff1d",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2ca5c495-61a6-4291-b643-6b29b40f6114",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5917259d-470b-4fe3-8600-675f1a8a447e",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Clientes']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "590c570d-8c5e-4754-8060-c1c08331d379",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-clientes .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fb9c7b59-5c8a-4337-b010-208dea4c78be",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'usuário(s) com perfil CLIENTE')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "001b2d92-e501-4809-871e-3532c726603c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//td[contains(.,'claudemyr@flexdrive.com')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a187097b-eb67-48f5-b02f-df4e04f7590c",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Novo cliente')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "4aaef209-d32a-4fd2-a46e-06bc91d6bc28",
+      "name": "06 - ADMIN filtra usuario pelo campo de busca",
+      "commands": [
+        {
+          "id": "f9a6e050-36fa-4a20-a865-6101c9eb9f36",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "72e94be4-bd18-4331-96ea-1e94b0fdf71c",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "1d90c0c5-c00a-4342-899c-68d827d24447",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "abea4f6f-1113-4e8c-8e92-925a97ec8cd4",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8a2af109-4bf5-4bf3-9faa-d478e729071b",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f724303e-9db8-43ee-8f2a-ae63dc13bf26",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Clientes']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "84b09963-4197-4dc9-aa9c-d357c3a2ee4b",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-clientes .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "62ffa703-7fae-4a8c-ab39-123db1247119",
+          "comment": "",
+          "command": "type",
+          "target": "css=app-clientes input.search-input",
+          "targets": [],
+          "value": "Claudemyr"
+        },
+        {
+          "id": "c4be60d3-0bb6-48d9-a269-e98f0c818191",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0ebb4c6e-775c-4ffa-93ff-55a391e99094",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//tbody/tr[contains(.,'Claudemyr')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0038125e-cde2-4628-b8b0-48ff4944b003",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "585636f1-dc71-40e6-a287-75275eecaf1f",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//tbody/tr[contains(.,'asdddd')]",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "ec2c27c7-e2d4-4afa-9d77-c8b3d4e8c40d",
+      "name": "07 - ADMIN visualiza detalhes do usuario",
+      "commands": [
+        {
+          "id": "6cd2d7ac-9f34-4564-99be-df8020172483",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c0e18ec0-992e-4b67-a9d7-d69f84f454c3",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "f196cef7-b025-455e-8fcc-4e1e277f637e",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "a746139b-ba51-4b0a-bf04-6567088791cc",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e6beb187-38bc-4d05-9424-461b9c34d8ca",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "29b4bc21-c211-4f60-9f06-074a2c3eef79",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Clientes']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "57e1c95c-75f8-4edc-a2e2-3d771c2d9aea",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-clientes .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "20759375-ba73-48e8-8053-27bd815f95ac",
+          "comment": "",
+          "command": "click",
+          "target": "css=app-clientes tbody tr:first-child td:last-child p-button:nth-of-type(1) button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ec33dbf5-cc8c-4e38-aad7-f059ff8bb659",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.detalhes",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "e262ffe0-4abc-46c0-8ee0-d98a4f731095",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//span[contains(@class,'p-dialog-title') and contains(.,'Detalhes do cliente')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ab77e5f9-cf63-4cc0-a57d-9b2b50e2c0de",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//span[contains(@class,'detalhe-valor') and contains(.,'@')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5d7b0180-41b0-46cd-a6e7-bfb8c70e6115",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(normalize-space(.),'Fechar')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "644dd1b6-6c59-49ab-a42d-4d1fe05248f1",
+      "name": "08 - ADMIN edita usuario sem trocar a senha",
+      "commands": [
+        {
+          "id": "1c718bd7-1fd9-4d52-9d35-ffe914fef7c2",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5a4bf7b6-4741-482d-91f4-ccd68dbdb7c3",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "715587a7-e7b3-46d4-b66b-03708f2e5611",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "2791dfa7-e503-4fd6-ad94-82730ceb2b22",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cfaa75a0-25d5-488f-83c6-4e169b282dbe",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "52885017-0468-44e6-9c03-d8a949ecee87",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Clientes']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6f368011-021a-47b0-beca-e4a3b3992929",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-clientes .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "84488032-f050-4847-9a59-dc5f1d809f75",
+          "comment": "",
+          "command": "type",
+          "target": "css=app-clientes input.search-input",
+          "targets": [],
+          "value": "Claudemyr"
+        },
+        {
+          "id": "12458f00-aec8-4130-a425-4903cbf1fa71",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c9f6429a-ee69-4b52-8261-b3c4c82c759a",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//tbody/tr[contains(.,'Claudemyr')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "8d300dd0-b903-4c61-b489-11235a551980",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.querySelector('app-clientes tbody tr:first-child td:last-child p-button:nth-of-type(2) button').click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "574b3c6b-7643-468b-84ea-bc188fd9263f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=nomeCliente",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "08f9bc6e-18d9-4188-ad0e-7f343c386c57",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=emailCliente",
+          "targets": [],
+          "value": "claudemyr@flexdrive.com"
+        },
+        {
+          "id": "b4255563-1e17-466b-a5b1-7c7f3ce032c8",
+          "comment": "",
+          "command": "assertValue",
+          "target": "id=senhaCliente",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "41d40268-5e3a-443b-9836-30e28d683348",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.querySelectorAll('button').forEach(b => { if (b.textContent.trim() === 'Salvar alterações') b.click(); });",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "75fe2f3d-2dd0-42fc-8b3b-a085b307c124",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//div[contains(@class,'p-toast-detail') and contains(.,'Cliente atualizado com sucesso!')]",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "f4949b03-fe64-4559-ab48-ea002c3fae11",
+      "name": "09 - Cadastro publico cria usuario e ADMIN exclui",
+      "commands": [
+        {
+          "id": "7f55c923-aec9-44b3-ad7c-661215ad6acd",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "10627051-71b6-45e6-9e58-ca636376591d",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return 'selenium' + Date.now() + '@teste.com';",
+          "targets": [],
+          "value": "emailQA"
+        },
+        {
+          "id": "80e948a7-6a7c-4b82-8a85-884be1888442",
+          "comment": "",
+          "command": "executeScript",
+          "target": "return 'Usuario Selenium ' + Date.now();",
+          "targets": [],
+          "value": "nomeQA"
+        },
+        {
+          "id": "dc34dd57-9712-40e2-886e-4c4e148dc932",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//a[contains(normalize-space(.),'Criar conta')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "170d1e3a-df07-4f13-b604-d0f7e8b7d446",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=novoNome",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "3045d9ea-7af9-4d7e-a98d-09eb2c8485cf",
+          "comment": "",
+          "command": "type",
+          "target": "id=novoNome",
+          "targets": [],
+          "value": "${nomeQA}"
+        },
+        {
+          "id": "2cbacd4b-bd6a-4f6c-9add-800f699c6a69",
+          "comment": "",
+          "command": "type",
+          "target": "id=novoEmail",
+          "targets": [],
+          "value": "${emailQA}"
+        },
+        {
+          "id": "f3f4fe11-07ff-4b3b-bc16-953d1b2d847c",
+          "comment": "",
+          "command": "type",
+          "target": "id=novaSenha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "500ed019-3d8c-4c01-81cf-51fc9c938fb1",
+          "comment": "",
+          "command": "type",
+          "target": "id=confirmarSenha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "e1faf80c-d5f8-4f56-828a-d6c1f81770fd",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e5181900-4982-4e9c-aa8d-64b569049453",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "101845d2-ef1e-46ea-aae3-48694f2b867f",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Conta criada com sucesso!')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f9652b97-466f-4b32-89b0-df4689710173",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "668594e6-52ed-4ba6-9510-9cd045ae31c3",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "a7801e91-e110-4f11-89b4-5bed25571aeb",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "70cbac35-8956-4590-afde-7b0674fb8194",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "310c181d-b68e-4fb1-8aac-02e4efc9ef55",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Clientes']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "654c2c1e-30aa-4e29-aaeb-52334d84b6a6",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-clientes .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "34857a74-ea1e-40ce-a942-e05ca29aa668",
+          "comment": "",
+          "command": "type",
+          "target": "css=app-clientes input.search-input",
+          "targets": [],
+          "value": "${emailQA}"
+        },
+        {
+          "id": "dee2df4b-293d-47ff-ab83-dd878059936c",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cc0ad051-7d02-4b27-9b4e-29ce702b8863",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//tbody/tr[contains(.,'${emailQA}')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dadddcfd-9608-433a-9215-3aec7694245a",
+          "comment": "",
+          "command": "executeScript",
+          "target": "(() => { const tr = [...document.querySelectorAll('app-clientes tbody tr')].find(r => r.textContent.includes('selenium')); if (tr) tr.querySelector('p-button:nth-of-type(3) button').click(); return !!tr; })()",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e8ce1a8e-5122-4cd1-919a-83d7ab851bee",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.p-confirmdialog",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f990fce1-0b37-4961-a762-47ae7f071589",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.querySelector('button.p-confirmdialog-accept-button').click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "374d155c-2725-4fd1-9509-f382e4482263",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//div[contains(@class,'p-toast-detail') and contains(.,'removido')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "3a4d617f-9dde-43aa-b9f5-2137f5ce8e55",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "41c12696-ce5b-49db-b68e-0476856a339b",
+          "comment": "",
+          "command": "waitForElementNotPresent",
+          "target": "xpath=//tbody/tr[contains(.,'${emailQA}')]",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "8e1823bf-ecdf-4268-b417-3cda673997cb",
+      "name": "10 - Cadastro rejeita SQL injection no e-mail",
+      "commands": [
+        {
+          "id": "a452beeb-e17a-4d32-ba8a-d754a8ed9baf",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7e01b082-830e-421f-951a-6e1568d391aa",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//a[contains(normalize-space(.),'Criar conta')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2df70b8-f4d8-4fa9-a7d3-aefe358ae090",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "id=novoNome",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "63e0f0ca-db0d-43d1-95b6-e4a13c385bfb",
+          "comment": "",
+          "command": "type",
+          "target": "id=novoNome",
+          "targets": [],
+          "value": "Maria"
+        },
+        {
+          "id": "b8585221-a092-4977-a18b-000df77e9cd1",
+          "comment": "",
+          "command": "type",
+          "target": "id=novoEmail",
+          "targets": [],
+          "value": "' OR 1=1 --"
+        },
+        {
+          "id": "d54e49cf-fe49-41f2-b4c0-1aa65c0e5f87",
+          "comment": "",
+          "command": "sendKeys",
+          "target": "id=novoEmail",
+          "targets": [],
+          "value": "${KEY_TAB}"
+        },
+        {
+          "id": "2b7c5c9d-2825-4847-9a16-9499ad0a4ddc",
+          "comment": "",
+          "command": "type",
+          "target": "id=novaSenha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "4774d950-72b9-4212-aa81-beba171fb8c5",
+          "comment": "",
+          "command": "type",
+          "target": "id=confirmarSenha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "55f60564-08af-417d-b590-9b6007089a93",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=button.btn-login[disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "86941123-460f-498f-952e-a4f56495912c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[contains(@class,'text-danger') and contains(.,'Informe um e-mail válido.')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "c4a026b8-ae12-41f2-b71c-aecf850a1c5f",
+      "name": "11 - ADMIN consulta agendamentos e resumo",
+      "commands": [
+        {
+          "id": "d71cdbb8-e218-424a-b333-330d2a190e2f",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4c860e80-14ae-4713-b59a-0b3974f0945b",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "b51183ff-5725-4c17-bbf3-10f0f9b78df9",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "dcc4e8b2-5f4e-4249-b7eb-c64c61313778",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f7c52867-ed0c-4615-8e1b-f3605722e104",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2c173449-3e48-4300-91d5-b56197b4241e",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Consultar']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "66e2dfda-3929-4ec2-85e1-73b9bad7dad2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-consulta .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "1dfe20cd-8ba2-4185-97d0-8cef8755cf27",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Test drives agendados')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "973d0b51-458a-4098-86d1-10e33b23bf4c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'confirmado(s)')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d6a7ee95-cca2-4c4b-a5b0-a1ab9f16d39c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'realizado(s)')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "92928b25-f736-4d54-bed5-5df93da4656b",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=filtroData",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c7c5c829-eb57-46cc-a4a9-d46c2ee2c2c0",
+          "comment": "",
+          "command": "type",
+          "target": "css=app-consulta input.search-input",
+          "targets": [],
+          "value": "Claudemyr"
+        },
+        {
+          "id": "65cda3f2-b8fa-4dc2-b0dc-fac438ab5bcc",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//tbody/tr[contains(.,'Claudemyr')]",
+          "targets": [],
+          "value": "10000"
+        }
+      ]
+    },
+    {
+      "id": "1964e5d0-94a3-43c9-bebc-f4832fc2f5e2",
+      "name": "12 - Pagina principal carrega secoes e estoque",
+      "commands": [
+        {
+          "id": "4710ea59-da51-4a82-adeb-fd61ab7c1727",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "870bc9eb-3a39-4524-af03-98bd2807d3ef",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.hero",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "5e2bf8c3-ec40-4810-8fea-4e91b70fbf8f",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.carousel-inner",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f889b79d-1eda-403e-a73d-4def4048e706",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.faixa-diferenciais",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c05dd23b-4f08-43f3-b407-2686a69e6004",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(normalize-space(.),'Nossos modelos')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d952eb88-e420-4651-aa78-11d7e89bf370",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.veiculo-card",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "b437d1ae-7fcb-4a82-8eb2-ac043a44f569",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(normalize-space(.),'Nossos serviços')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad4724b4-915e-4a59-a8eb-6d39b94b6aab",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(normalize-space(.),'Sobre a NovoCar')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4535869a-6dc7-4283-8f2a-8016852280b3",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=app-rodape footer",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "5b5b787a-b606-43af-98d3-76ec65b13d23",
+      "name": "13 - Menu superior navega para a secao Modelos",
+      "commands": [
+        {
+          "id": "c3f0accc-9d99-4d01-8f44-135f7b0d278e",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d7e82a70-4674-4db2-9a54-e9057ba24e32",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.hero",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "f101e6df-00c4-46e5-9a7b-34a501b62c8b",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//header//a[contains(@class,'nav-link') and normalize-space()='Modelos']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d8653fbc-e5fb-4a73-a0cd-fa8a76c8dcb2",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#Modelos .secao-titulo",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "171e81f5-91e0-47ea-b0c7-d5e43ad570e1",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#Modelos .secao-titulo",
+          "targets": [],
+          "value": "Nossos modelos"
+        }
+      ]
+    },
+    {
+      "id": "836d1a11-3e55-44fb-8116-84a5069fec98",
+      "name": "14 - Carrossel alterna entre imagem e video",
+      "commands": [
+        {
+          "id": "39305ab6-82b0-4348-87b8-6adc6ea4cc29",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a8e279cc-40e9-4f47-a983-1c3b6005e35f",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.carousel-inner",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "ac885917-f08e-428f-b8c5-f0623e953dde",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.carousel-item.active img.hero-imagem",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6e974588-3662-4550-9022-d8bebbffb5f1",
+          "comment": "",
+          "command": "click",
+          "target": "css=.carousel-control-next",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2a0c14fc-013e-42d9-97ee-7beb755a5c82",
+          "comment": "",
+          "command": "pause",
+          "target": "1200",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63bdecce-d8b0-4031-bfae-f179dd33378c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.carousel-item.active video.hero-video",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "501d949a-4af0-4250-8a3a-045e34564d66",
+          "comment": "",
+          "command": "click",
+          "target": "css=.carousel-control-prev",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8168325a-a98a-4d30-806b-7ab09cbba383",
+          "comment": "",
+          "command": "pause",
+          "target": "1200",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "748f175c-8995-4878-ba65-55effa9be230",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.carousel-item.active img.hero-imagem",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "7a094520-c0cb-4575-ab3f-f929525a0725",
+      "name": "15 - Botao Tenho interesse abre o modal do veiculo",
+      "commands": [
+        {
+          "id": "496d2ec3-13b0-4066-af0c-4fb3cabb9aba",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bf9487f5-04d9-411f-9221-725545c416d7",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.veiculo-card",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "0ba78b4c-02c8-400c-aef2-fe2911f9a267",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.querySelector('.veiculo-card .veiculo-acoes button').click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "08a63b0d-f2bc-4f7b-a350-a21a57b559de",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#modalInteresse.show",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "699cd61e-d30f-4ebc-b627-6d09ef24a0b9",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=#modalInteresse .modal-veiculo-nome",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "94b28502-6a20-4fa5-927a-2db37d7c0c32",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[@id='modalInteresse']//button[contains(normalize-space(.),'Agendar test drive')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "60f50cc1-2e14-4b3d-b2dd-7258f9b5eacb",
+      "name": "16 - Ver detalhes abre a pagina do veiculo",
+      "commands": [
+        {
+          "id": "dc9122d4-ec13-41e6-b878-58797f143020",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "50cf0125-0282-471e-ba4c-9cc5edfc58e0",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.veiculo-card",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "00e212db-4e3d-4d85-9faf-4b1aeecc6f8f",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.querySelector('.veiculo-card .veiculo-detalhe-link').click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "063761c2-2601-4a1c-8651-512aee5602a3",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.pagina-veiculo",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "97c256ba-3c93-4fad-81ba-814d07b9767b",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.painel-modelo",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d568c5fa-d53a-4e43-911c-6ff263bb8fd2",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.preco-valor",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8ce7efdb-068f-49fa-8dba-f321d875727f",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//nav[contains(@class,'trilha')]//a[contains(.,'Início')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "995e55d4-07e6-45dc-b99c-a1f9d04c961d",
+      "name": "17 - Login no cabecalho leva a tela de login",
+      "commands": [
+        {
+          "id": "c8ce7254-12e4-4dd5-bf65-6948d1b1a96f",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c29bcf22-0c26-4f37-9fa1-5bed45f35337",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.hero",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "b6c7276f-8164-4399-95d3-54c5eca49e32",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//header//a[contains(@class,'iconeLogin') and contains(.,'Login')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "84846c08-8d30-4e81-ac68-c3e962f05166",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.login-card",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "784614d0-ba3f-42df-b17d-584b788368ef",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.login-card h1",
+          "targets": [],
+          "value": "Bem-vindo!"
+        }
+      ]
+    },
+    {
+      "id": "ecefcb65-8415-4178-a2d7-ed6752f62308",
+      "name": "18 - Botao Ver veiculos leva ao estoque",
+      "commands": [
+        {
+          "id": "f434a4ce-fbc6-4181-bd33-6f913db17581",
+          "comment": "",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e801e8e2-2da8-4520-a02d-8b66dab3e2a6",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.carousel-item.active",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "a762a34d-8854-4657-88c3-678a354b8afa",
+          "comment": "",
+          "command": "executeScript",
+          "target": "[...document.querySelectorAll(\"section#carosel .carousel-item.active button\")].find(b => b.textContent.includes('Ver veículos')).click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e3f53d2b-3446-41a3-8035-0d716ae9d81d",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=#Modelos .veiculo-card",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "e1adbbcd-8bfe-4da6-b260-bbc6e6ec985c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(normalize-space(.),'Nossos modelos')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "15441600-9575-4266-807e-90ac24a546f2",
+      "name": "19 - Validacao do formulario de cadastro de veiculos",
+      "commands": [
+        {
+          "id": "6f7cc2ad-bbd1-4525-95b9-e9322d238007",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4228905a-3f6f-4c1c-b0e4-ae44f8b58dad",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "bd3d2087-22d4-43ab-b3e1-38329515abe1",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "af7c964f-eea3-481e-a1b2-57a787b3940f",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c89c3436-dcf8-4d5a-8465-d7337e0f989b",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "80580465-79e7-4cd9-8ccb-322b95952d59",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Veículos']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "46c59720-ab08-42f9-8178-6204c5e02c40",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-veiculos .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "bf374ce0-649e-45a7-81d4-87d0650f754d",
+          "comment": "",
+          "command": "executeScript",
+          "target": "[...document.querySelectorAll('button')].find(b => b.textContent.includes('Novo veículo')).click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "89082f93-31b6-4cd3-b154-085ac2167d0a",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//span[contains(@class,'p-dialog-title') and normalize-space()='Cadastrar veículo']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c2a14c3f-fb70-453d-bbac-01b3cece623e",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Salvar') and @disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bdc8d370-3178-4597-a399-f9d497bcc6f3",
+          "comment": "",
+          "command": "executeScript",
+          "target": "['marca','modelo'].forEach(id => { const el = document.getElementById(id); el.focus(); el.dispatchEvent(new Event('blur', { bubbles: true })); });",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "274ccb80-beeb-4941-998c-ff7458510f49",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//small[contains(normalize-space(.),'Informe a marca.')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b93c18bb-71db-41b0-8087-c1810c078ce8",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//small[contains(normalize-space(.),'Informe o modelo.')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "997951df-7aeb-4797-9e6e-cebebb724a84",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Salvar') and @disabled]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "99fc8f95-2de0-4b18-b7f7-79d63010723a",
+      "name": "20 - Consulta de veiculos filtra e abre detalhes",
+      "commands": [
+        {
+          "id": "174c8b72-6dbb-423f-a173-3d0b9d226ca0",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c479f600-e4d3-4d22-9929-419e1ccee35d",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "54e6e020-bf44-4906-826a-cb9fc98e0746",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "8e5a18c8-699b-4e15-8d41-84c1c1b48332",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4e8cadc6-1981-481b-9a7d-9606c3d95a08",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "d51722f2-01ba-45f3-89a9-2479ae12fddd",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Veículos']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "afbed33e-2092-4f2c-aef7-20d052660d6a",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-veiculos tbody tr",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4a182716-133b-4780-a020-7e3f6cee4fe7",
+          "comment": "",
+          "command": "type",
+          "target": "css=app-veiculos input.search-input",
+          "targets": [],
+          "value": "KA"
+        },
+        {
+          "id": "05c1af17-112e-4147-8544-41f0419a5af3",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c92e298a-0e70-45e6-9ff5-f568a8d725f9",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//tbody/tr[contains(.,'KA')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "6ae37eb2-7610-481c-a4a0-abb4023e51e9",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[contains(.,'FORD')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ccaa6a8f-8b2e-4b5c-ab45-2bb8ab5e4568",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.querySelector('app-veiculos tbody tr').click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "25bae1d7-ff2b-4f8d-8cb1-97ab8d933aa3",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.detalhes",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7dc4e882-ba5a-4b11-b84d-f3959918ba55",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=.detalhes-nome",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5944ecfd-3df0-472d-bd2d-f047252186b9",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//span[contains(normalize-space(.),'Código #')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1da1af5b-6628-4533-b24a-2994f642384e",
+          "comment": "",
+          "command": "executeScript",
+          "target": "[...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Fechar').click();",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "1ee517f3-ecf6-4d79-9111-29411782a473",
+      "name": "21 - Comportamento do formulario de agendamento",
+      "commands": [
+        {
+          "id": "c94488ea-d58a-4f32-928c-aa864cb2151e",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8b5fd9f5-f404-4748-bde2-1f70f2fd18e9",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "claudemyr@flexdrive.com"
+        },
+        {
+          "id": "39f5b666-430a-44e0-9cc3-3bc9ad72e740",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "6f2fc4ba-0c07-4303-b895-98a78db47d78",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "48008b90-e431-4fad-b2b6-5b5a5e9fcdc7",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "334fa65b-cacc-4b11-9301-5382335a6d91",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-agendar form",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "28f94dd3-5714-4d5a-bdcc-0b15d830b24a",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Agendar test drive')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7596c670-9437-43e1-b7c4-d842a7710d13",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=veiculo",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c4875d1f-6fb3-4e35-96d9-fc5139d1cdb7",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=dataHora",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b085ae77-b8d1-4f76-97ef-9f472c2143b5",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(normalize-space(.),'Meus agendamentos')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "60ab7402-690d-47c2-9725-bba979f809cd",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Agendar test drive') and @disabled]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "de3ae5fa-4312-4775-a6d6-9279c1061349",
+          "comment": "",
+          "command": "type",
+          "target": "id=dataHora",
+          "targets": [],
+          "value": "01/01/2020 10:00"
+        },
+        {
+          "id": "e049023d-8e8f-4f34-a65d-3b0097bb80bf",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.getElementById('dataHora').dispatchEvent(new Event('blur', { bubbles: true }));",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7087a589-5e7a-4ac9-a557-010a09c60463",
+          "comment": "",
+          "command": "waitForElementPresent",
+          "target": "xpath=//small[contains(normalize-space(.),'Informe a data e o horário.')]",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "76e8eb75-3b01-4ed3-a735-d9cccc511c9c",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Agendar test drive') and @disabled]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "8db325b2-8ad4-4a62-bb9a-497ebf37dbbd",
+      "name": "22 - ADMIN consulta os logs de auditoria",
+      "commands": [
+        {
+          "id": "fc17790d-3c0d-4dac-a6c4-4227984004e2",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "46e1080d-ef58-4d82-9b28-350b0fc4f0d0",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [],
+          "value": "teste1@flexdrive.com"
+        },
+        {
+          "id": "9359ce98-9226-4d79-8103-14f30e0b2cce",
+          "comment": "",
+          "command": "type",
+          "target": "id=senha",
+          "targets": [],
+          "value": "123456"
+        },
+        {
+          "id": "44ecb2b8-c31d-47fb-8315-8f5f194fead0",
+          "comment": "",
+          "command": "click",
+          "target": "css=button.btn-login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "898689bf-5d45-4ffd-b4a2-9f3bf35df460",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.sidebar",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "dd826ef6-82d0-4f07-bcc8-05edd9c62e28",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Logs']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f1838bb0-c3ac-4556-b2f0-f9c491afcc3d",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//span[contains(@class,'p-panelmenu-item-label') and normalize-space()='Logs']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a37fd74a-1162-40da-b405-ef8909963830",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=app-logs .p-datatable",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "25e5704c-827b-4775-93ab-207b6c4445b0",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=app-logs .table-title .title",
+          "targets": [],
+          "value": "Logs de auditoria"
+        },
+        {
+          "id": "d307c763-f079-410f-9cbd-6651414651dd",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//th[contains(normalize-space(.),'Operação')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c426e888-f69a-4d71-948d-92c2a8b4dcc5",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//th[contains(normalize-space(.),'Usuário')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dea9f009-42dc-4583-a67b-ae875ed2b6ca",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//th[contains(normalize-space(.),'Veículo')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6c0ac3f7-7980-444b-b54e-0667784e9e94",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//tbody/tr[contains(.,'Login')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "b7c666e2-4b35-4707-a2ba-59c214fe34bb",
+          "comment": "",
+          "command": "type",
+          "target": "css=app-logs input.search-input",
+          "targets": [],
+          "value": "Login"
+        },
+        {
+          "id": "88f63946-94ce-4a47-b441-065233de58fa",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "36808c92-6b21-421d-a98a-2e5df3d46012",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "xpath=//tbody/tr[contains(.,'Login')]",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "56446542-8263-4db4-b028-10b593d4f363",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Limpar filtros')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bfa13b04-7a0e-4753-9c0f-95e9d4bc5679",
+          "comment": "",
+          "command": "executeScript",
+          "target": "document.querySelector('app-logs tbody tr').click();",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "01685fd4-b294-431e-a27d-c6796a27e7d1",
+          "comment": "",
+          "command": "waitForElementVisible",
+          "target": "css=.detalhe-parametros pre",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "00e1df1c-aa97-48c4-b7af-10694278e164",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//span[contains(@class,'p-dialog-title') and contains(.,'Detalhes do log')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "df25327f-1953-46ff-9bae-ad24378d12ff",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//pre[contains(.,'@flexdrive.com')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e2cb5ef8-c355-4449-9d1f-80164a5cd781",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'Acesso restrito')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "9a726e1b-7330-430a-9237-1f22a5cc300c",
+      "name": "Suite completa",
+      "parallel": false,
+      "tests": [
+        "f8667332-025a-4228-a3ed-d71715a98973",
+        "78dddd74-ecc2-4259-a620-3b04c8e98f06",
+        "86308827-fd75-47ec-8119-7d41433de84c",
+        "985df498-5789-4c4c-8108-31f449595da6",
+        "905ee859-e19e-40d6-bdde-0d952f639e0f",
+        "4aaef209-d32a-4fd2-a46e-06bc91d6bc28",
+        "ec2c27c7-e2d4-4afa-9d77-c8b3d4e8c40d",
+        "644dd1b6-6c59-49ab-a42d-4d1fe05248f1",
+        "f4949b03-fe64-4559-ab48-ea002c3fae11",
+        "8e1823bf-ecdf-4268-b417-3cda673997cb",
+        "c4a026b8-ae12-41f2-b71c-aecf850a1c5f",
+        "1964e5d0-94a3-43c9-bebc-f4832fc2f5e2",
+        "5b5b787a-b606-43af-98d3-76ec65b13d23",
+        "836d1a11-3e55-44fb-8116-84a5069fec98",
+        "7a094520-c0cb-4575-ab3f-f929525a0725",
+        "60f50cc1-2e14-4b3d-b2dd-7258f9b5eacb",
+        "995e55d4-07e6-45dc-b99c-a1f9d04c961d",
+        "ecefcb65-8415-4178-a2d7-ed6752f62308",
+        "15441600-9575-4266-807e-90ac24a546f2",
+        "99fc8f95-2de0-4b18-b7f7-79d63010723a",
+        "1ee517f3-ecf6-4d79-9111-29411782a473",
+        "8db325b2-8ad4-4a62-bb9a-497ebf37dbbd"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:4200/login"
+  ],
+  "plugins": []
+}
